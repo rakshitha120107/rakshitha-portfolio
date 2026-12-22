@@ -55,7 +55,7 @@ export const projects: readonly Project[] = [
     description:
       "Medicine reminder application with registration, login and JWT-based authentication. Includes medicine scheduling, dose status tracking, a dashboard, browser alerts and reports. Frontend deployed on Netlify, backend on Render.",
     tech: ["React", "Node.js", "Express"],
-    demo: "https://meditracx.netlify.app/login",
+    demo: "https://meditracx.netlify.app",
     repos: [
       {
         label: "GitHub (Frontend)",
