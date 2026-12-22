@@ -117,7 +117,7 @@ export const certifications = [
     name: "Computer Networks and Internet Protocol, IIT Kharagpur",
     meta: "Jan–Apr 2026",
   },
-  { issuer: "NPTEL", name: "Cloud Security", meta: "Bronze and Silver" },
+  { issuer: "NPTEL", name: "Cloud Computing", meta: "Bronze and Silver" },
   { issuer: "TCS", name: "Cybersecurity Analyst Job Simulation, Forage", meta: "Jun 2026" },
   {
     issuer: "Tata Forage",
