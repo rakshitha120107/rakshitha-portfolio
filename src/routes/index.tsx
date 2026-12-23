@@ -48,7 +48,7 @@ export const Route = createFileRoute("/")({
 const skillIcons = [Shield, Code, Server, Wrench] as const;
 
 const btnBase =
-  "inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+  "inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 function Index() {
   return (
@@ -68,7 +68,7 @@ function Index() {
               return (
                 <article
                   key={group.name}
-                  className="rounded-lg border bg-card p-6 transition-colors hover:border-brand"
+                  className="card-hover rounded-lg border bg-card p-7"
                 >
                   <span className="inline-flex size-10 items-center justify-center rounded-md bg-primary text-brand">
                     <Icon className="size-5" aria-hidden="true" />
@@ -95,14 +95,14 @@ function Index() {
             {projects.map((project) => (
               <article
                 key={project.title}
-                className="flex flex-col rounded-lg border bg-card p-6 transition-colors hover:border-brand"
+                className="flex flex-col card-hover rounded-lg border bg-card p-7"
               >
                 <h3 className="text-lg font-semibold leading-snug">{project.title}</h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {project.tech.map((tag) => (
                     <li
                       key={tag}
-                      className="rounded-full border border-brand/50 bg-brand/15 px-2.5 py-0.5 font-mono text-xs"
+                      className="rounded-full border border-brand/60 bg-brand/15 px-3 py-0.5 text-xs tracking-wide"
                     >
                       {tag}
                     </li>
@@ -139,28 +139,51 @@ function Index() {
           </div>
         </Section>
         <Section id="experience" title="Experience & Leadership" tone="muted">
-          <ol className="max-w-3xl space-y-8 border-l-2 border-brand pl-6">
+          <ol className="max-w-3xl space-y-12 border-l border-brand/60 pl-8">
             {experience.map((item) => (
-              <li key={item.role}>
-                <h3 className="text-lg font-semibold">{item.role}</h3>
-                <p className="mt-1 text-sm font-medium">{item.org}</p>
-                {item.meta ? (
-                  <p className="mt-1 font-mono text-xs text-muted-foreground">{item.meta}</p>
-                ) : null}
-                {item.description ? (
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </p>
-                ) : null}
+              <li key={item.role} className="relative">
+                <span
+                  className="absolute -left-[37px] top-2.5 size-2.5 rounded-full bg-brand ring-4 ring-secondary"
+                  aria-hidden="true"
+                />
+                <h3 className="text-xl font-bold">{item.role}</h3>
+                <p className="mt-1 text-base font-light text-foreground/80">{item.org}</p>
+                <p className="mt-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                  {item.meta}
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
               </li>
             ))}
           </ol>
         </Section>
-        <Section id="certifications" title="Certifications">
+        <Section id="resume" title="Resume">
+          <iframe
+            src={`${profile.resume}#view=FitH`}
+            title="Resume of Rakshitha V"
+            loading="lazy"
+            className="hidden h-[1000px] w-full rounded-lg border bg-card md:block"
+          />
+          <div className="md:hidden">
+            <p className="mb-6 text-base leading-relaxed text-muted-foreground">
+              Download a copy of my resume as a PDF.
+            </p>
+            <a
+              href={profile.resume}
+              download="resume.pdf"
+              className={`${btnBase} w-full bg-primary text-primary-foreground hover:bg-primary/90`}
+            >
+              <Download className="size-4" aria-hidden="true" />
+              Download Resume
+            </a>
+          </div>
+        </Section>
+        <Section id="certifications" title="Certifications" tone="muted">
           <ul className="grid gap-4 sm:grid-cols-2">
             {certifications.map((cert) => (
-              <li key={cert.name} className="rounded-lg border bg-card p-5">
-                <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              <li key={cert.name} className="card-hover rounded-lg border bg-card p-6">
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
                   {cert.issuer}
                 </p>
                 <p className="mt-2 font-medium leading-snug">{cert.name}</p>
@@ -171,15 +194,15 @@ function Index() {
             ))}
           </ul>
         </Section>
-        <Section id="education" title="Education" tone="muted">
-          <article className="max-w-3xl rounded-lg border bg-card p-6">
+        <Section id="education" title="Education">
+          <article className="card-hover max-w-3xl rounded-lg border bg-card p-7">
             <h3 className="text-lg font-semibold">{education.school}</h3>
             <p className="mt-1 text-muted-foreground">{education.degree}</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {education.facts.map((fact) => (
                 <li
                   key={fact}
-                  className="rounded-full border border-brand/50 bg-brand/15 px-3 py-1 text-sm"
+                  className="rounded-full border border-brand/60 bg-brand/15 px-3 py-1 text-sm"
                 >
                   {fact}
                 </li>
@@ -205,7 +228,7 @@ function NavBar() {
         aria-label="Main"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5"
       >
-        <a href="#top" className="font-semibold tracking-tight" onClick={() => setOpen(false)}>
+        <a href="#top" className="font-serif text-lg font-semibold" onClick={() => setOpen(false)}>
           {profile.name}
           <span className="text-brand">.</span>
         </a>
@@ -259,16 +282,16 @@ function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-primary px-5 pb-20 pt-36 text-primary-foreground sm:pb-28 sm:pt-44"
+      className="relative overflow-hidden bg-primary px-5 pb-24 pt-40 text-primary-foreground sm:pb-36 sm:pt-52"
     >
       <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl">
-        <p className="flex items-center gap-2 font-mono text-sm text-brand">
+        <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-brand">
           <MapPin className="size-4 shrink-0" aria-hidden="true" />
           {profile.location}
         </p>
-        <h1 className="mt-5 text-5xl font-bold tracking-tight sm:text-7xl">{profile.name}</h1>
-        <p className="mt-4 text-xl font-medium text-primary-foreground/90 sm:text-2xl">
+        <h1 className="mt-5 text-5xl font-bold sm:text-7xl">{profile.name}</h1>
+        <p className="mt-5 text-xl font-light text-primary-foreground/90 sm:text-2xl">
           {profile.title}
         </p>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-primary-foreground/70 sm:text-lg">
@@ -315,11 +338,11 @@ function Section({
   return (
     <section
       id={id}
-      className={`px-5 py-16 sm:py-24 ${tone === "muted" ? "bg-secondary" : "bg-background"}`}
+      className={`border-t px-5 py-20 sm:py-32 ${tone === "muted" ? "bg-secondary" : "bg-background"}`}
     >
       <div className="mx-auto max-w-6xl">
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
-        <div className="mb-10 mt-4 h-1 w-14 rounded-full bg-brand" aria-hidden="true" />
+        <h2 className="text-3xl font-semibold sm:text-5xl">{title}</h2>
+        <div className="mb-12 mt-6 h-px w-20 bg-brand" aria-hidden="true" />
         {children}
       </div>
     </section>
@@ -340,10 +363,10 @@ function Contact() {
   ];
 
   return (
-    <section id="contact" className="bg-primary px-5 py-16 text-primary-foreground sm:py-24">
+    <section id="contact" className="bg-primary px-5 py-20 text-primary-foreground sm:py-32">
       <div className="mx-auto max-w-6xl">
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Contact</h2>
-        <div className="mt-4 h-1 w-14 rounded-full bg-brand" aria-hidden="true" />
+        <h2 className="text-3xl font-semibold sm:text-5xl">Contact</h2>
+        <div className="mt-6 h-px w-20 bg-brand" aria-hidden="true" />
         <p className="mb-10 mt-6 max-w-2xl text-lg text-primary-foreground/80">
           {profile.contactLine}
         </p>
@@ -355,13 +378,13 @@ function Contact() {
                 <a
                   href={href}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-lg border border-navy-line p-5 transition-colors hover:border-brand"
+                  className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-lg border border-navy-line p-6 transition-colors duration-300 hover:border-brand hover:bg-primary-foreground/5"
                 >
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-brand text-brand-foreground">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-mono text-xs uppercase tracking-wider text-primary-foreground/60">
+                    <span className="block text-xs font-medium uppercase tracking-[0.18em] text-primary-foreground/60">
                       {label}
                     </span>
                     <span className="mt-1 block break-words font-medium">{value}</span>

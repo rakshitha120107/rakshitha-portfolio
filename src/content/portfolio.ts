@@ -5,7 +5,7 @@ export const profile = {
   intro:
     "Third-year B.E. Cybersecurity student building web applications and backend projects.",
   about:
-    "Third-year B.E. Cybersecurity student with certifications in computer networks, cloud security and identity and access management. Has built web applications and backend projects using React, JavaScript, Node.js and Express, and is looking for security and software development opportunities.",
+    "Third-year B.E. Cybersecurity student with certifications in computer networks, cloud computing and identity and access management. Has built web applications and backend projects using React, JavaScript, Node.js and Express, and is looking for security and software development opportunities.",
   email: "rakshitha120107@gmail.com",
   phone: "7339665394",
   phoneHref: "tel:+917339665394",
@@ -20,6 +20,7 @@ export const navLinks = [
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
+  { href: "#resume", label: "Resume" },
   { href: "#certifications", label: "Certifications" },
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
@@ -28,12 +29,12 @@ export const navLinks = [
 export const skillGroups = [
   {
     name: "Security",
-    items: ["Identity and Access Management (IAM)", "Computer Networks", "Cloud Security"],
+    items: ["Identity and Access Management (IAM)", "Computer Networks", "Cloud Computing"],
   },
   { name: "Programming & Web", items: ["Python", "JavaScript", "HTML", "CSS", "React"] },
   {
     name: "Backend & Database",
-    items: ["Node.js", "Express.js", "REST APIs", "MongoDB", "Mongoose"],
+    items: ["Node.js", "Express.js", "REST APIs", "MongoDB"],
   },
   {
     name: "Tools & Platforms",
@@ -100,14 +101,15 @@ export const experience = [
     role: "Cybersecurity Intern",
     org: "CodeAlpha",
     meta: "Remote | Jun 2026 – Jul 2026",
-    description: "",
+    description:
+      "Deployed Suricata IDS on Kali Linux and wrote custom rules to detect ICMP ping sweeps, SSH brute force attempts and SQL injection patterns. Built a Python network packet sniffer using Scapy to capture and analyze TCP, UDP and ICMP traffic in real time. Audited a vulnerable Flask application using Bandit and manual review, identified 7 vulnerabilities, and documented fixes against the OWASP Top 10.",
   },
   {
-    role: "Team Lead, Team SHARBY",
-    org: "Smart India Hackathon 2025",
-    meta: "",
+    role: "Team Lead",
+    org: "Team SHARBY, Smart India Hackathon 2025",
+    meta: "Problem ID SIH25126 (Food Tech)",
     description:
-      "Led a six-member team for SIH25126 (Food Tech), contributing to problem research, solution design and prototype submission.",
+      "Led a six-member team through problem research, solution design and prototype submission, guiding the team from an initial idea to a working prototype.",
   },
 ] as const;
 

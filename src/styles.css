@@ -32,8 +32,8 @@
  */
 
 @theme inline {
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
   --color-navy-line: var(--navy-line);
@@ -82,18 +82,19 @@
 :root {
   --radius: 0.625rem;
   /* The single accent colour, and the hairline used on navy surfaces. */
-  --brand: oklch(0.8 0.14 180);
+  --brand: oklch(0.79 0.085 85);
   --brand-foreground: oklch(0.21 0.07 262);
   --navy-line: oklch(1 0 0 / 12%);
-  --background: oklch(1 0 0);
+  --shadow-elegant: 0 18px 40px -22px color-mix(in oklab, var(--primary) 45%, transparent);
+  --background: oklch(0.984 0.008 85);
   --foreground: oklch(0.2 0.06 262);
-  --card: oklch(1 0 0);
+  --card: oklch(0.996 0.004 85);
   --card-foreground: oklch(0.2 0.06 262);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
   --primary: oklch(0.21 0.07 262);
-  --primary-foreground: oklch(0.99 0.003 250);
-  --secondary: oklch(0.972 0.008 255);
+  --primary-foreground: oklch(0.975 0.01 85);
+  --secondary: oklch(0.962 0.013 85);
   --secondary-foreground: oklch(0.21 0.07 262);
   --muted: oklch(0.968 0.007 247.896);
   --muted-foreground: oklch(0.45 0.045 260);
@@ -101,9 +102,9 @@
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.91 0.018 258);
+  --border: oklch(0.89 0.018 85);
   --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.8 0.14 180);
+  --ring: oklch(0.79 0.085 85);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -163,6 +164,25 @@
   mask-image: radial-gradient(ellipse at 30% 20%, black 10%, transparent 70%);
 }
 
+@utility card-hover {
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms ease;
+
+  &:hover {
+    border-color: var(--brand);
+    box-shadow: var(--shadow-elegant);
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -186,5 +206,11 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
   }
 }
