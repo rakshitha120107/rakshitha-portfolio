@@ -119,13 +119,12 @@ export const certifications = [
     name: "Computer Networks and Internet Protocol, IIT Kharagpur",
     meta: "Jan–Apr 2026",
   },
-  { issuer: "NPTEL", name: "Cloud Computing", meta: "Bronze and Silver" },
-  { issuer: "TCS", name: "Cybersecurity Analyst Job Simulation, Forage", meta: "Jun 2026" },
   {
-    issuer: "Tata Forage",
-    name: "Identity and Access Management (IAM) virtual experience",
-    meta: "",
+    issuer: "NPTEL",
+    name: "Cloud Computing, Elite Silver (82%), IIT Kharagpur",
+    meta: "Jul–Oct 2026",
   },
+  { issuer: "TCS", name: "Cybersecurity Analyst Job Simulation, Forage", meta: "Jun 2026" },
 ] as const;
 
 export const education = {
