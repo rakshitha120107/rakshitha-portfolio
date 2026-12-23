@@ -72,7 +72,7 @@ export const projects: readonly Project[] = [
     description:
       "RESTful backend with CRUD operations and MongoDB data modelling. Supports task search and filtering by status and priority. API deployed on Render.",
     tech: ["Node.js", "Express", "MongoDB"],
-    demo: "https://task-management-system-aknw.onrender.com/",
+    demo: "https://task-management-system-2-uzq5.onrender.com",
     repos: [
       { label: "GitHub", href: "https://github.com/rakshitha120107/task-management-system" },
     ],
